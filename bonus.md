@@ -1,21 +1,30 @@
-=== Bonus Part 1: Observed Network Meetings in Test Period (22 Feb – 2 Mar) for {'9', '339'} ===
-	date	hour	zone	taxi_id_A	taxi_id_B	longest_stop_min_A	longest_stop_min_B	n_stopped_in_zone_hr
-4294	2025-02-24	3	La Defense	339	9	20.5	20.2	2
-4301	2025-02-24	5	Le Marais	339	9	20.4	22.6	5
-4303	2025-02-26	3	La Defense	339	9	22.1	23.2	2
-=== Bonus Part 2: All to_predict == 1 Rows for Network Taxis {'9', '339'} ===
-	row_id	taxi_id	timestamp	next_timestamp	zone	km_driven	longest_stop_min	predicted_next_hour_km
-3015	27166	339	2025-02-22 03:00:00	2025-02-22 04:00:00	La Defense	0.75	36.1	9.420569
-3020	30165	339	2025-02-24 05:00:00	2025-02-24 06:00:00	Le Marais	9.78	20.4	9.052532
-5556	26529	9	2025-02-24 06:00:00	2025-02-24 07:00:00	Le Marais	8.78	41.6	9.994104
-5559	27108	9	2025-02-24 23:00:00	2025-02-25 00:00:00	Notre-Dame	5.75	23.9	13.104711
-3024	28759	339	2025-02-26 04:00:00	2025-02-26 05:00:00	Le Marais	13.98	28.3	14.680869
-5568	27038	9	2025-02-26 06:00:00	2025-02-26 07:00:00	Passy	27.96	22.8	12.283033
-5574	27839	9	2025-02-27 05:00:00	2025-02-27 06:00:00	Belleville	8.51	47.3	11.164086
-3026	26679	339	2025-02-28 01:00:00	2025-02-28 02:00:00	Louvre	22.56	23.0	17.329387
-5579	26893	9	2025-02-28 03:00:00	2025-02-28 04:00:00	La Defense	0.99	28.6	11.199061
-5584	29581	9	2025-03-02 02:00:00	2025-03-02 03:00:00	Saint-Germain	29.19	5.8	10.977525
-3029	28576	339	2025-03-02 03:00:00	2025-03-02 04:00:00	La Defense	0.61	22.4	10.460204
+# Bonus Mission: Call the Next Meeting (22 Feb – 2 Mar 2025)
+
+## 1. Network Pattern & Cadence
+- **Confirmed Network Taxis:** `9` and `339`
+- **Primary Covert Meeting Signature:** Every **2 days** at **03:00 (Paris local time)** in **La Defense**, characterized by near-zero distance driven (`< 1.0 km`), extended stationary stops (`20–36 min`), and minimal crowd size (`n_stopped_in_zone_hr = 2`).
+- **Next Projected Meeting After Test Period:** **2025-03-04 at 03:00 in La Defense**.
+
+## 2. Test-Period Meeting Table & Evidence (22 Feb – 2 Mar)
+
+| Date | Hour | Zone | Taxis Involved | Evidence (Stop Duration, Distance & Crowd) | Status | Key `row_id`(s) (`to_predict == 1`) |
+| :--- | :---: | :--- | :--- | :--- | :--- | :--- |
+| **2025-02-22** | 03:00 | La Defense | `339` *(+ `9`)* | Taxi `339`: `km_driven = 0.75 km`, `longest_stop = 36.1 min`; matches exact 2-day 03:00 La Defense cadence | Cadence Match (`to_predict`) | `27166` |
+| **2025-02-24** | 03:00 | La Defense | `339`, `9` | Both stopped simultaneously (`20.5 min` & `20.2 min`), only **2** stopped taxis in zone | Confirmed Both Observed | — |
+| **2025-02-24** | 05:00 | Le Marais | `339`, `9` | Both stopped simultaneously (`20.4 min` & `22.6 min`), crowd size `5` *(secondary meet)* | Confirmed Both Observed | `30165` |
+| **2025-02-26** | 03:00 | La Defense | `339`, `9` | Both stopped simultaneously (`22.1 min` & `23.2 min`), only **2** stopped taxis in zone | Confirmed Both Observed | — |
+| **2025-02-28** | 03:00 | La Defense | `9` *(+ `339`)* | Taxi `9`: `km_driven = 0.99 km`, `longest_stop = 28.6 min`; matches exact 2-day 03:00 La Defense cadence | Cadence Match (`to_predict`) | `26893` |
+| **2025-03-02** | 03:00 | La Defense | `339`, `9` | Taxi `339` at La Defense (`0.61 km`, `22.4 min` stop); Taxi `9` transits at `02:00` (`29.19 km` from Saint-Germain into `03:00`) | Cadence Match (`to_predict`) | `28576` *(meeting)*, `29581` *(02:00 approach)* |
+
+## 3. Summary of Target `row_id`s & Model Predictions
+
+| `row_id` | `taxi_id` | Timestamp | Zone | `km_driven` | `longest_stop_min` | Predicted `next_hour_km` | Role |
+| :---: | :---: | :--- | :--- | :---: | :---: | :---: | :--- |
+| **27166** | `339` | 2025-02-22 03:00 | La Defense | 0.75 | 36.1 | 9.42 | 03:00 La Defense Meeting |
+| **30165** | `339` | 2025-02-24 05:00 | Le Marais | 9.78 | 20.4 | 9.05 | 05:00 Le Marais Secondary Meeting |
+| **26893** | `9` | 2025-02-28 03:00 | La Defense | 0.99 | 28.6 | 11.20 | 03:00 La Defense Meeting |
+| **29581** | `9` | 2025-03-02 02:00 | Saint-Germain | 29.19 | 5.8 | 10.98 | Pre-Meeting Transit (`02:00 -> 03:00`) |
+| **28576** | `339` | 2025-03-02 03:00 | La Defense | 0.61 | 22.4 | 10.46 | 03:00 La Defense Meeting |
 
 # Bonus Mission: Call the Next Meeting
 
